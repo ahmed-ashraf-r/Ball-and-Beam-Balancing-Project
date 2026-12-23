@@ -1,5 +1,5 @@
 
-#define pot_pin A5
+#define pot_pin A0
 
 const int NUM_SAMPLES = 32;
 const float DEADBAND = 1.5;

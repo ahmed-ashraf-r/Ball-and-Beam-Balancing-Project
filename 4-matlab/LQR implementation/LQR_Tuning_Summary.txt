@@ -1,0 +1,48 @@
+LQR Q/R TUNING SUMMARY
+======================
+
+Model:
+  tau_servo = 0.081800 s
+  rho_eff = 0.018900 m
+  K_ball = 4.68583199 m/s^2/rad
+  K_psi_to_acc = -0.0074348360 m/s^2/deg
+
+State order:
+  z = [crank angle deviation (deg); ball velocity (m/s); ball position (m)]
+
+Test:
+  Initial state = [0; 0; 0.05]
+  Reference = zero state
+  Settling band = +/- 0.001000 m
+  Maximum design input = +/- 10 deg
+  Maximum overshoot = 5 percent
+
+Selected design from the finite Q/R grid:
+  Q_best = diag([0.001, 50, 100])
+  R_best = 0.003
+  K_best = [0.29536912, -283.34846339, -182.57418584]
+  Simulink gain block = -K_best
+
+Performance:
+  Settling time = 3.570 s
+  Overshoot = 1.434 percent
+  Peak absolute control = 9.129 deg
+  Integral of u^2 = 18.6641 deg^2.s
+
+Baseline:
+  Q_baseline = diag([0.01, 25, 100])
+  R_baseline = 0.01
+  K_baseline = [0.50061161, -207.04356984, -100.00000000]
+  Settling time = 8.170 s
+  Overshoot = 3.497 percent
+  Peak absolute control = 5.000 deg
+
+Closed-loop poles:
+  (-14.091811181518267+0j)
+  (-0.8719985949623394+0.6459094885705524j)
+  (-0.8719985949623394-0.6459094885705524j)
+
+Note:
+This is the best candidate within the Q/R grid and selected constraints,
+for the stated initial condition and linear unsaturated model. It is not
+a universal optimum and is not yet a hardware-validated controller.

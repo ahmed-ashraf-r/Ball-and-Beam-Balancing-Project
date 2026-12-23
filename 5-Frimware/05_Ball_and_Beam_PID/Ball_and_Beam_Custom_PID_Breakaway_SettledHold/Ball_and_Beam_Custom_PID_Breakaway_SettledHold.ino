@@ -87,7 +87,7 @@ const float CONTROL_TS_SEC = 0.062f;
 const uint32_t CONTROL_PERIOD_US = 62000UL;
 
 float KP_M = 125.0f;      // deg/m
-float KI_M = 10.0f;        // deg/(m*s)
+float KI_M = 10.0f;        // deg/(m*s) old is 10
 float KD_M = 170.0f;      // deg/(m/s)
 const float FILTER_N = 20.0f;
 
