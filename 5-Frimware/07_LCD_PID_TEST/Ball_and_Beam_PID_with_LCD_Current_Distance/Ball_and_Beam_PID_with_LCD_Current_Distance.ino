@@ -50,9 +50,9 @@
 // ============================================================
 
 // ---------------- PIN CONFIGURATION -------------------------
-#define TRIG_PIN 8
-#define ECHO_PIN 9
-#define SERVO_PIN 10
+#define TRIG_PIN 12
+#define ECHO_PIN 10
+#define SERVO_PIN 6
 
 // ---------------- 16x2 I2C LCD -------------------------------
 // Common I2C addresses are 0x27 and 0x3F. Change this if needed.
@@ -85,7 +85,7 @@ const float SERVO_CENTER_DEG = 95.0f;
 
 // Mechanical range measured approximately 40 to 160 degrees.
 // Keep a 5-degree margin from the upper mechanical stop.
-const float SERVO_MIN_DEG = 70.0f;
+const float SERVO_MIN_DEG = 55.0f;
 const float SERVO_MAX_DEG = 155.0f;
 
 float servoCommandDeg = SERVO_CENTER_DEG;
