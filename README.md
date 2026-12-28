@@ -4,6 +4,7 @@
 [![SolidWorks](https://img.shields.io/badge/SOLIDWORKS-2022%20%7C%202024-red?style=for-the-badge&logo=dassaultsystemes&logoColor=white)](https://www.solidworks.com/)
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2022-orange?style=for-the-badge&logo=mathworks&logoColor=white)](https://www.mathworks.com/products/matlab.html)
 [![Arduino IDE](https://img.shields.io/badge/Arduino-IDE-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://www.arduino.cc/en/software)
+[![Project Demo](https://img.shields.io/badge/YouTube-Project_Demo-red?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/5oOUp6fp9O8)
 
 <p align="center">
   <img src="Images/Over_veiw.png" width="900" alt="Ball and Beam Robot CAD overview">
@@ -11,6 +12,18 @@
 
 <p align="center">
   An Arduino-based ball and beam system using ultrasonic position feedback, a servo-driven four-bar linkage, and PID/PD control.
+</p>
+
+---
+
+## Project Demo
+
+<p align="center">
+  <a href="https://youtu.be/5oOUp6fp9O8">
+    <img src="https://img.youtube.com/vi/5oOUp6fp9O8/hqdefault.jpg" width="720" alt="Watch the Ball and Beam project demo on YouTube">
+  </a>
+  <br>
+  <a href="https://youtu.be/5oOUp6fp9O8">Watch the project video on YouTube</a>
 </p>
 
 ---
