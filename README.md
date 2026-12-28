@@ -6,7 +6,7 @@
 [![Arduino IDE](https://img.shields.io/badge/Arduino-IDE-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://www.arduino.cc/en/software)
 
 <p align="center">
-  <img src="OverVeiw%20and%20BOM/Project_overveiw.jpeg" width="850" alt="Ball and Beam project overview">
+  <img src="Images/Over_veiw.png" width="900" alt="Ball and Beam Robot CAD overview">
 </p>
 
 <p align="center">
@@ -15,83 +15,71 @@
 
 ---
 
-## Table of Contents
-
-- [Overview](#overview)
-- [System Architecture](#system-architecture)
-- [Hardware](#hardware)
-- [Repository Structure](#repository-structure)
-- [Software](#software)
-- [Build and Run](#build-and-run)
-
----
-
 ## Overview
 
-The system balances a ball at a target position along a beam. An **HC-SR04** measures the ball position, an **Arduino Nano** processes the feedback, and an **MG996R servo** moves the beam through a four-bar linkage.
+The goal is to keep the ball at a selected position on the beam. The **HC-SR04** measures the ball position, the **Arduino Nano** runs the controller, and the **MG996R servo** moves the beam through a four-bar linkage. A potentiometer sets the target, and the 16×2 I2C LCD displays the target and measured position.
 
-A potentiometer sets the target position, while a 16×2 I2C LCD displays the target and measured position.
-
-## System Architecture
+## PID Control Block Diagram
 
 ```mermaid
-flowchart TD
-    P[Potentiometer<br/>Target Position] --> C[Arduino Nano<br/>PID / PD Control]
-    U[HC-SR04<br/>Ball Position] --> C
-    C --> S[MG996R Servo]
-    S --> L[Four-Bar Linkage]
-    L --> B[Beam and Ball]
-    B --> U
-    C --> D[16x2 I2C LCD<br/>Target and Current Position]
+flowchart LR
+    SP[Potentiometer<br/>Setpoint] --> SUM((Σ))
+    SUM --> ERR[Position Error]
+    PID[PID Controller<br/>Arduino Nano]
+    ERR --> PID
+    PID --> SERVO[MG996R Servo]
+    SERVO --> LINK[Four-Bar Linkage]
+    LINK --> PLANT[Beam and Ball]
+    PLANT --> SENSOR[HC-SR04]
+    SENSOR --> POS[Measured Position]
+    POS -->|Negative Feedback| SUM
+    SP --> LCD[16×2 I2C LCD]
+    POS --> LCD
 ```
 
 ## Hardware
 
-| Component        | Function                              |
-| ---------------- | ------------------------------------- |
-| Arduino Nano     | Main controller                       |
-| HC-SR04          | Ball position measurement             |
-| MG996R Servo     | Beam actuation                        |
-| Four-bar linkage | Transfers servo motion to the beam    |
-| Potentiometer    | Target position adjustment            |
-| 16×2 I2C LCD     | Displays target and measured position |
+| Component        | Purpose                                  |
+| ---------------- | ---------------------------------------- |
+| Arduino Nano     | Reads the sensor and runs the controller |
+| HC-SR04          | Measures ball position                   |
+| MG996R servo     | Moves the beam mechanism                 |
+| Four-bar linkage | Transfers servo motion to the beam       |
+| Potentiometer    | Sets the target position                 |
+| 16×2 I2C LCD     | Displays target and current position     |
 
 ## Repository Structure
 
 ```text
 Ball-and-Beam-Balancing-Project/
-├── Frimware/                             # Arduino sketches and tests
-├── Hardware Connections/                # Wiring and simulation references
-├── Mechanical design and manufacturing files/
-│   ├── Assembly and Parts/
-│   │   ├── Solidworks 2022 verison/
-│   │   └── Solidworks 2024 version/
-│   ├── DXF_FILES/
-│   ├── Images/
-│   └── STL_FILES/
-├── matlab/
-│   ├── classic control/
-│   └── more_detial_model/
-├── mechanism checking/                   # Mechanism checks
-└── OverVeiw and BOM/                     # Overview and bill of materials
+├── 0-OverVeiw and BOM/
+├── 1-mechanism checking/
+├── 2-Mechanical design and manufacturing files/
+├── 3-Hardware Connections/
+├── 4-matlab/
+├── 5-Frimware/
+├── Images/
+│   └── Over_veiw.png
+├── Ball and beam report.pdf
+└── README.md
 ```
 
 ## Software
 
-| Software          | Version / Use                   | Link                                                     |
-| ----------------- | ------------------------------- | -------------------------------------------------------- |
-| SOLIDWORKS        | 2022 and 2024 CAD files         | [Official website](https://www.solidworks.com/)          |
-| MATLAB / Simulink | R2022 models and simulations    | [MATLAB](https://www.mathworks.com/products/matlab.html) |
-| Arduino IDE       | Open and upload `.ino` firmware | [Download](https://www.arduino.cc/en/software)           |
+| Software          | Version / Use                       | Official Link                                              |
+| ----------------- | ----------------------------------- | ---------------------------------------------------------- |
+| SOLIDWORKS        | 2022 and 2024 CAD files             | [SOLIDWORKS](https://www.solidworks.com/)                  |
+| MATLAB / Simulink | R2022 models and simulation results | [MATLAB](https://www.mathworks.com/products/matlab.html)   |
+| Arduino IDE       | Open and upload `.ino` firmware     | [Download Arduino IDE](https://www.arduino.cc/en/software) |
 
-## Build and Run
+## How to Use
 
-1. **Mechanical design:** Open the CAD files in the matching SolidWorks version. Keep the assembly and its referenced parts in their original folders.
-2. **Manufacturing:** Use the files in `STL_FILES/` for 3D printing and `DXF_FILES/` for drawing/manufacturing work.
-3. **Wiring:** Follow the diagrams and simulation references in `Hardware Connections/`. Power the servo separately and connect the servo supply ground to Arduino ground.
-4. **Firmware:** Open the required `.ino` sketch from `Frimware/` in Arduino IDE. Select **Arduino Nano**, choose the connected port, check the pin definitions in the sketch, and upload.
-5. **Simulation:** Open the `.slx` files in `matlab/` with MATLAB/Simulink R2022.
-6. **Testing:** Adjust the target using the potentiometer, check the sensor and LCD readings, then test the ball-position controller.
+1. **Mechanical design:** Open the assembly from `2-Mechanical design and manufacturing files/` using the matching SolidWorks version. Keep part files in their original folders so assembly references remain valid.
+2. **Manufacturing:** Use the STL files for 3D printing and DXF files for drawings.
+3. **Connections:** Follow the wiring references in `3-Hardware Connections/`. Power the servo separately and connect the servo supply ground to Arduino GND.
+4. **Firmware:** Open the required `.ino` file from `5-Frimware/` in Arduino IDE. Select **Arduino Nano**, choose the correct port, and upload.
+5. **MATLAB:** Open the models and scripts in `4-matlab/` using MATLAB/Simulink R2022. The folder contains the project files and their results.
+6. **Testing:** Set the target with the potentiometer, check the sensor and LCD readings, then test the PID/PD control response.
 
 ---
 
