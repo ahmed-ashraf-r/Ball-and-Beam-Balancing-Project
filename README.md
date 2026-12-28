@@ -1,10 +1,9 @@
 # Ball and Beam Balancing Robot
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmed-ashraf-r/Ball-and-Beam-Balancing-Project)
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Watch_Demo-red?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/5oOUp6fp9O8)
 [![SolidWorks](https://img.shields.io/badge/SOLIDWORKS-2022%20%7C%202024-red?style=for-the-badge&logo=dassaultsystemes&logoColor=white)](https://www.solidworks.com/)
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2022-orange?style=for-the-badge&logo=mathworks&logoColor=white)](https://www.mathworks.com/products/matlab.html)
 [![Arduino IDE](https://img.shields.io/badge/Arduino-IDE-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://www.arduino.cc/en/software)
-[![Project Demo](https://img.shields.io/badge/YouTube-Project_Demo-red?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/5oOUp6fp9O8)
 
 <p align="center">
   <img src="Images/Over_veiw.png" width="900" alt="Ball and Beam Robot CAD overview">
